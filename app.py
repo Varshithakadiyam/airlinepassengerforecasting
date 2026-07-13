@@ -87,7 +87,7 @@ with tab2:
                       template="plotly_white",
                       color_discrete_sequence=['#007bff'])
         fig.update_layout(margin=dict(l=0, r=0, t=30, b=0))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
  
 # ------------------------------------------------
 # Forecasting Section
@@ -120,7 +120,7 @@ if st.button("Run RNN Model"):
  
     with res_col1:
         st.subheader("Forecasted Values")
-        st.dataframe(forecast_df, use_container_width=True)
+        st.dataframe(forecast_df, width='stretch')
        
         csv = forecast_df.to_csv(index=False).encode("utf-8")
         st.download_button(
@@ -144,7 +144,7 @@ if st.button("Run RNN Model"):
        
         # Forecasted Data
         fig_combined.add_trace(go.Scatter(
-            x=forecast_df["month"], y=forecast_df["Predicted Passengers"],
+            x=forecast_df["Month"], y=forecast_df["Predicted Passengers"],
             name="Forecast", line=dict(color="#ff7f0e", width=3, dash='dot')
         ))
        
@@ -154,6 +154,6 @@ if st.button("Run RNN Model"):
             margin=dict(l=0, r=0, t=30, b=0),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
-        st.plotly_chart(fig_combined, use_container_width=True)
+        st.plotly_chart(fig_combined, width='stretch')
  
  
